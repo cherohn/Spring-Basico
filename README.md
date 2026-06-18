@@ -1,63 +1,82 @@
-🚀 Spring Basic REST API
+# Spring Boot REST API
 
-A minimal RESTful API built with Java and Spring Boot to demonstrate core backend development concepts, including CRUD operations, HTTP methods, data persistence, and API testing.
+A layered REST API built with Spring Boot 3, demonstrating clean architecture with proper separation between Controller, Service, and Repository layers.
 
-🛠 Tech Stack
-- Java
-- Spring Boot
-- Spring Data JPA
-- H2 Database
-- Postman
+---
 
+## Stack
 
-📌 Project Overview
+| Layer | Technology |
+|---|---|
+| Framework | Spring Boot 3 |
+| Language | Java 17 |
+| Database | H2 (in-memory) / PostgreSQL-ready |
+| ORM | Spring Data JPA / Hibernate |
+| Docs | SpringDoc OpenAPI (Swagger UI) |
+| Build | Maven |
 
-This project was created to strengthen backend fundamentals and understand how REST APIs work in real-world applications.
-It implements a basic CRUD system exposing HTTP endpoints for data manipulation and retrieval.
+---
 
-The focus is on:
-- REST architecture principles
-- Layered structure (Controller → Service → Repository)
-- HTTP request/response handling
-- Integration with an in-memory database
-- API testing and validation
+## Architecture
 
-🔄 Implemented Endpoints
+```
+HTTP Request
+    │
+    ▼
+┌─────────────┐
+│  Controller │  → Handles HTTP, delegates to service
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│   Service   │  → Business logic, validation
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│ Repository  │  → Data access via Spring Data JPA
+└──────┬──────┘
+       │
+       ▼
+   Database
+```
 
-The API supports the following operations:
+---
 
-🔹 Create (POST)
-Create a new resource.
+## Running Locally
 
-🔹 Read (GET)
-Retrieve all stored resources.
+**Requirements:** Java 17+, Maven 3.8+
 
-🔹 Search (GET with parameters)
-Retrieve filtered resources based on query parameters.
+```bash
+git clone https://github.com/cherohn/Spring-Basic-REST-API.git
+cd Spring-Basic-REST-API
+mvn spring-boot:run
+```
 
-🔹 Update (PUT)
-Update an existing resource.
+Access Swagger UI at: `http://localhost:8080/swagger-ui.html`
 
-🔹 Delete (DELETE)
-Remove a resource from the database.
+---
 
-🗄 Database
+## Endpoints
 
-The project uses H2 Database, an in-memory database ideal for development and testing environments.
-It allows:
-Fast setup (no external installation required)
-Automatic schema creation
-Web console access at:
-http://localhost:8080/h2-console
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/items` | List all items |
+| GET | `/api/items/{id}` | Get item by ID |
+| POST | `/api/items` | Create new item |
+| PUT | `/api/items/{id}` | Update item |
+| DELETE | `/api/items/{id}` | Delete item |
 
-🧪 API Testing
+---
 
-All endpoints were tested using Postman to simulate real HTTP requests and validate:
-Request body handling
-Status codes
-CRUD operations behavior
-Search functionality
+## What I Learned
 
-👨‍💻 Author
+- How Spring's dependency injection connects the layers without tight coupling
+- How JPA maps Java objects to database tables and handles queries automatically
+- How to document APIs with OpenAPI so they're immediately usable by other developers
 
-Matheus Garcez - Backend Developer (Java & Spring Boot)
+---
+
+## Author
+
+**Matheus Garcez** — [github.com/cherohn](https://github.com/cherohn) · [linkedin.com/in/matheus-garcez-172377249](https://linkedin.com/in/matheus-garcez-172377249)
